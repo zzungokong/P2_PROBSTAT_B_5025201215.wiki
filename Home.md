@@ -1,6 +1,6 @@
 # Praktikum Probstat 2
-## Vania Rizky Juliana Wachid
-## 5025201215
+### Vania Rizky Juliana Wachid
+### 5025201215
 
 # 1
 Ya, install library biasa. Masukkan datanya. Saya hitung manual ada 9 jadi ```n=9```  
@@ -80,6 +80,35 @@ sample estimates:
 
 Keputusan : Tolak Hipotesis 0  
 Dengan CI 95%, mu berada diantara 11.33381 dan 21.11064  
+
+# 2
+Saya tidak pakai library karena menurut saya tidak perlu.  
+Masukkan saja data data yang diberikan
+```r
+standardev = 3900
+n = 100
+xbar = 23500
+mu = 20000
+```
+
+Hipotesis 0 : mu >= 20000
+Hipotesis 1 : mu < 20000
+
+Cari p-value untuk mengambil keputusan. Pakai distribusi normal karena ```n>30```
+```r
+zstastistik =( (xbar - mu) / (standardev / sqrt(n)))
+pvalue = pnorm(-abs(zstastistik))
+pvalue
+#pvalue = [1] 1.425032e-19
+```
+
+# a
+Terima Hipotesis 0 yaitu mobil rata-rata dikemudikan lebih dari 20.000 km pertahun
+
+# b dan c
+Tidak diberikan siginificant level. Namun pvalue yang bernilai 1.425032e-19 sudah cukup kecil.  
+Maka keputusannya adalah terima Hipotesis 0 yaitu mobil rata-rata dikemudikan lebih dari 20.000 km pertahun
+
 
 
 
