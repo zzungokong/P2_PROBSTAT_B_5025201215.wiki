@@ -2,7 +2,7 @@
 ### Vania Rizky Juliana Wachid
 ### 5025201215
 
-# 1
+# Nomor 1
 Ya, install library biasa. Masukkan datanya. Saya hitung manual ada 9 jadi ```n=9```  
 ```r
 install.packages("BSDA")
@@ -16,7 +16,7 @@ data = data.frame(orang.ke,oksigen.sebelum, oksigen.sesudah)
 n = 9
 ```
 
-# a
+# 1a
 ```r
 selisih = data$oksigen.sesudah - data$oksigen.sebelum
 cat("Standar deviasi selisih pasangan pengamatan : ")
@@ -31,7 +31,7 @@ standardev
 ```
 
 
-# b
+# 1b
 Menggunakan t karena hanya 9 objek  
 Hipotesis 0 : Tidak ada pengaruh signifikan, maka mu = 0  
 Hipotesis 1 : Ada pengaruh signifikan, maka mu != 0  
@@ -56,7 +56,7 @@ pvalue
 ```
 
 
-# c
+# 1c
 Hipotesis 0 : Tidak ada pengaruh signifikan, maka mu = 0
 Hipotesis 1 : Ada pengaruh signifikan, maka mu != 0
 Digunakan uji 2 arah sehingga alternative nya adalah "two.sided"
@@ -81,7 +81,7 @@ sample estimates:
 Keputusan : Tolak Hipotesis 0  
 Dengan CI 95%, mu berada diantara 11.33381 dan 21.11064  
 
-# 2
+# Nomor 2
 Saya tidak pakai library karena menurut saya tidak perlu.  
 Masukkan saja data data yang diberikan
 ```r
@@ -102,12 +102,65 @@ pvalue
 #pvalue = [1] 1.425032e-19
 ```
 
-# a
+# 2a
 Terima Hipotesis 0 yaitu mobil rata-rata dikemudikan lebih dari 20.000 km pertahun
 
-# b dan c
+# 2b dan 2c
 Tidak diberikan siginificant level. Namun pvalue yang bernilai 1.425032e-19 sudah cukup kecil.  
 Maka keputusannya adalah terima Hipotesis 0 yaitu mobil rata-rata dikemudikan lebih dari 20.000 km pertahun
+
+# Nomor 3
+# 3a
+Uji mean pake rumus nomer 8 (cek dibuku)  
+H0 : mean Bandung = mean Bali maka mean Bandung - mean Bali = 0  
+H1 : mean Bandung != mean Bali maka mean Bandung - mean Bali != 0
+
+# 3b
+Hitung sample statistik
+```r
+nBandung = 19
+nBali = 27
+meanBandung = 3.64
+meanBali = 2.79
+sdBandung = 1.67
+sdBali = 1.32
+significantlevel = 0.05
+
+#Cari SP2 dulu
+SP2 = ((nBandung-1)*sdBandung*sdBandung + (nBali-1)*sdBali*sdBali)/ (nBandung+nBali-2)
+
+#Hitung t statistik pakai rumus nomer 8 (cek dibuku)
+tstatistik = (meanBandung-meanBali - 0)/(sqrt(SP2*(1/nBandung + 1/nBali)))
+#-0 karena hipotesis 0 nya rata-rata Bandung = rata-rata Bali
+```
+# 3c
+Lakukan uji statistik dengan df = 2
+tentukan batas atas dan bawah dari meanBandung-meanBali
+```r
+t = qt(p=significantlevel, df=2)
+batasAtas = (meanBandung - meanBali) - t*(sqrt(SP2*(1/nBandung + 1/nBali)))
+batasBawah = (meanBandung - meanBali) + t*(sqrt(SP2*(1/nBandung + 1/nBali)))
+#batasAtas = 2.138197
+#batasBawah = -0.4381968
+```
+
+# 3d
+Nilai kritikal
+Sudah di 3c, 
+```r
+t = qt(p=significantlevel, df=2)
+#t = -2.919986
+```
+
+# 3e
+Keputusan  
+Diperoleh ```batasAtas = 2.138197``` dan ```batasBawah = -0.4381968```  
+batas tersebut merupakan mean Bandung - mean Bali maka  
+``` -0.4381968 < mean Bandung - mean Bali < 2.138197 ```
+
+# 3f
+Kesimpulan
+Hipotesis 0 diterima, mean Bandung = mean Bali
 
 
 
