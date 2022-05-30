@@ -162,6 +162,39 @@ batas tersebut merupakan mean Bandung - mean Bali maka
 Kesimpulan
 Hipotesis 0 diterima, mean Bandung = mean Bali
 
+# Nomor 4
+# 4a
+Saya bagi ke 3 data sesuai groupnya.
+Saya gambar qq plotnya saja untuk tiap grupnya
+```r
+library(BSDA)
+my_data <- read.delim('https://rstatisticsandresearch.weebly.com/uploads/1/0/2/6/1026585/onewayanova.txt')
+df = data.frame(my_data)
+
+data1 = df[df$Group == "1",]
+data1
+
+qqnorm(data1$Length, pch = 1, frame = FALSE)
+qqline(data1$Length, col = "steelblue", lwd = 2)
+
+data2 = df[df$Group == "2",]
+
+qqnorm(data2$Length, pch = 1, frame = FALSE)
+qqline(data2$Length, col = "steelblue", lwd = 2)
+
+data3 = df[df$Group == "3",]
+
+qqnorm(data3$Length, pch = 1, frame = FALSE)
+qqline(data3$Length, col = "steelblue", lwd = 2)
+
+```
+berikut gambarnya
+![image](https://cdn.discordapp.com/attachments/869563207658913802/980704027312545872/Screen_Shot_2022-05-30_at_9.31.25_AM.png)  
+![image](https://cdn.discordapp.com/attachments/869563207658913802/980704027593555988/Screen_Shot_2022-05-30_at_9.31.00_AM.png)
+![image](https://cdn.discordapp.com/attachments/869563207658913802/980704027895533598/Screen_Shot_2022-05-30_at_9.30.40_AM.png)
+
+
+
 
 
 
